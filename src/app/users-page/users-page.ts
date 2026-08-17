@@ -31,14 +31,19 @@ export class UsersPage implements OnInit {
 
 ngOnInit(): void {
   this.users = this.userService.getUsers();
+
+  console.log('Users Page:', this.users);
 }
    
   users: User[]=[];
 
-    pageSize =5;
+    pageSize =10;
     currentPage = 1; 
 
     searchText = '';
+
+    sortColumn = '';
+    sortDirection: 'asc' | 'desc' = 'asc';
 
    displayedColumns  = [
     'number',
@@ -55,6 +60,42 @@ ngOnInit(): void {
     user.email.toLowerCase().includes(this.searchText.toLowerCase()) ||
     user.role.toLowerCase().includes(this.searchText.toLowerCase())
   );
+}
+  sortUsers(column: string): void {
+    if (this.sortColumn === column) {
+        this.sortDirection =
+            this.sortDirection === 'asc' ? 'desc' : 'asc';
+    } else {
+        this.sortColumn = column;
+        this.sortDirection = 'asc';
+    }
+
+    this.users.sort((a: any, b: any) => {
+        const valueA = a[column]?.toString().toLowerCase() || '';
+        const valueB = b[column]?.toString().toLowerCase() || '';
+
+        if (valueA < valueB) {
+            return this.sortDirection === 'asc' ? -1 : 1;
+        }
+
+        if (valueA > valueB) {
+            return this.sortDirection === 'asc' ? 1 : -1;
+        }
+
+        return 0;
+    });
+
+    this.currentPage = 1;
+}
+
+getSortIcon(column: string): string {
+    if (this.sortColumn !== column) {
+        return 'unfold_more';
+    }
+
+    return this.sortDirection === 'asc'
+        ? 'arrow_upward'
+        : 'arrow_downward';
 }
     
   get paginatedUsers(): User[] {

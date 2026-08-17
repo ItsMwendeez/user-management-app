@@ -1,0 +1,218 @@
+.login-page{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#57fa75;
+    padding:30px;
+    box-sizing:border-box;
+}
+
+.login-card{
+    width:100%;
+    max-width:430px;
+    background:white;
+    border-radius:18px;
+    padding:40px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.12);
+    text-align:center;
+}
+
+.logo{
+    width:90px;
+    margin-bottom:20px;
+}
+
+.login-card h2{
+    margin:0;
+    color:#006b3f;
+    font-size:2rem;
+    font-weight:700;
+}
+
+.subtitle{
+    color:#666;
+    margin-top:10px;
+    margin-bottom:30px;
+    font-size:15px;
+}
+
+.input-group{
+    text-align:left;
+    margin-bottom:18px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+    color:#333;
+}
+
+.input-group input{
+    width:100%;
+    padding:14px;
+    border:1px solid #d9d9d9;
+    border-radius:10px;
+    font-size:15px;
+    box-sizing:border-box;
+    transition:0.3s;
+}
+
+.input-group input:focus{
+    outline:none;
+    border-color:#006b3f;
+    box-shadow:0 0 0 3px rgba(0,107,63,0.15);
+}
+
+.login-btn{
+    width:100%;
+    margin-top:12px;
+    padding:14px;
+    background:#0d881d;
+    color:rgb(221, 229, 223);
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.login-btn:hover{
+    background-color:#0e6124 !important;
+    transform:translateY(-2px);
+    box-shadow:0 6px 15px rgba(0,0,0,0.2);
+}
+
+.switch-text{
+    margin-top:25px;
+    color:#666;
+    font-size:15px;
+}
+
+.switch-link{
+    color:#006b3f;
+    font-weight:600;
+    cursor:pointer;
+    margin-left:5px;
+}
+
+.switch-link:hover{
+    text-decoration:underline;
+}
+.full-width{
+    width:100%;
+    margin-bottom:18px;
+}
+
+::ng-deep .mat-mdc-form-field {
+    width:100%;
+}
+/* ================= DARK THEME - LOGIN PAGE ================= */
+
+/* Login page background */
+:host-context(body.dark-theme) .login-page {
+  background: #022c11;
+}
+
+
+/* Login card */
+:host-context(body.dark-theme) .login-card {
+  background: #0c4b1f;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+
+/* Login heading */
+:host-context(body.dark-theme) .login-card h2 {
+  color: #34d399;
+}
+
+
+/* Subtitle */
+:host-context(body.dark-theme) .subtitle {
+  color: #ffffff;
+}
+
+
+/* Input labels */
+:host-context(body.dark-theme) .input-group label {
+  color: #ffffff;
+}
+
+
+/* ================= INPUT TEXT ================= */
+
+/* Text typed into inputs */
+:host-context(body.dark-theme) .input-group input {
+  background: #05460a !important;
+  color: #ffffff !important;
+  border-color: white;
+  -webkit-text-fill-color: #f4ebeb !important;
+  caret-color: #ffffff;
+}
+
+
+/* Placeholder text */
+:host-context(body.dark-theme) .input-group input::placeholder {
+  color: #ffffff !important;
+  opacity: 1;
+}
+
+
+/* Input focus */
+:host-context(body.dark-theme) .input-group input:focus {
+  outline: none;
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+
+/* Angular Material input text */
+:host-context(body.dark-theme) input.mat-mdc-input-element {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+
+/* Angular Material placeholder */
+:host-context(body.dark-theme) input.mat-mdc-input-element::placeholder {
+  color: white !important;
+  opacity: 1;
+}
+
+
+/* Login button */
+:host-context(body.dark-theme) .login-btn {
+  background: #059669;
+  color: #ffffff !important;
+}
+
+
+/* Login button hover */
+:host-context(body.dark-theme) .login-btn:hover {
+  background: #047857 !important;
+  color: #ffffff !important;
+}
+
+
+/* Switch text */
+:host-context(body.dark-theme) .switch-text {
+  color: #ffffff;
+}
+
+
+/* Switch link */
+:host-context(body.dark-theme) .switch-link {
+  color: #34d399;
+}
+
+
+/* Switch link hover */
+:host-context(body.dark-theme) .switch-link:hover {
+  color: #6ee7b7;
+}
+:host-context(body.dark-theme) .login-card mat-icon {
+  color: #ffffff !important;
+}

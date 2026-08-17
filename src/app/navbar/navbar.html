@@ -1,6 +1,9 @@
 <nav class="navbar">
   <div class="navbar-left">
-    <button class="navbar-menu" aria-label="toggle navigation">
+    <button 
+    class="navbar-menu" 
+    aria-label="toggle navigation"
+    (click)="menuClicked.emit()">
       <mat-icon>menu</mat-icon>
     </button> 
    
@@ -10,8 +13,81 @@
     <p class="navbar-title">User Management App</p>
   </div>
 
-  <div class="navbar-right">
-    <button class="login-btn">Log In</button>
-  </div> 
+ <div class="navbar-right">
+
+  <!-- Login -->
+  <button
+    *ngIf="!isLoggedIn"
+    class="login-btn"
+    routerLink="/login">
+
+    Log In
+
+  </button>
+
+
+  <!-- Profile -->
+  <div
+    *ngIf="isLoggedIn"
+    class="profile-section"
+    (click)="toggleProfileMenu()">
+
+    <img
+      [src]="currentAdmin?.avatar"
+      class="profile-avatar"
+      alt="Profile avatar">
+
+    <span class="profile-name">
+      {{ currentAdmin?.username }}
+    </span>
+
+    <mat-icon>
+      {{ showProfileMenu ? 'expand_less' : 'expand_more' }}
+    </mat-icon>
+
+  </div>
+
+
+  <!-- DROPDOWN -->
+  <div
+    *ngIf="showProfileMenu"
+    class="profile-menu">
+
+    <div class="profile-info">
+
+      <img
+        [src]="currentAdmin?.avatar"
+        class="menu-avatar"
+        alt="Profile avatar">
+
+      <div>
+
+        <strong>
+          {{ currentAdmin?.username }}
+        </strong>
+
+        <small>
+          {{ currentAdmin?.email }}
+        </small>
+
+      </div>
+
+    </div>
+
+    <hr>
+
+    <button routerLink="/settings">
+      <mat-icon>settings</mat-icon>
+      Settings
+    </button>
+
+<button (click)="logout()">
+    <mat-icon>logout</mat-icon>
+    Logout
+</button>
+
+  </div>
+
+</div>
 </nav>
 

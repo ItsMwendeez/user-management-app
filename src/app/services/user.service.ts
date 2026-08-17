@@ -12,7 +12,7 @@ export interface User {
 }
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root' //used by all the files
 })
 export class UserService {
 
@@ -111,15 +111,15 @@ export class UserService {
   ];
 
   getUsers(): User[] {
-    return [...this.users];
+    return [...this.users]; // creates a copy of the user
   }
 
-  updateUser(updatedUser : User): void{
+  updateUser(updatedUser : User): void{   //function to update an existing user
     const index = this.users.findIndex(
-      user => user.id === updatedUser.id  //we using email to find the user because we assume in this application email is the unique id
+      user => user.id === updatedUser.id  //we using id to find the user because we assume in this application id is the unique id
     );
-     if (index !== -1) {
-    this.users[index] = updatedUser;
+     if (index !== -1) { //did we find the user
+    this.users[index] = updatedUser; 
   }
 
   }
@@ -127,4 +127,17 @@ export class UserService {
     this.users = this.users.filter(
       user => user.id !== id);
   }
+  addUser(newUser: User): void {
+
+  const maxId = this.users.length > 0
+    ? Math.max(...this.users.map(user => user.id))
+    : 0;
+
+  newUser.id = maxId + 1;
+
+  this.users.push({ ...newUser });
+
+  console.log('User added!');
+  console.log(this.users);
+}
 }

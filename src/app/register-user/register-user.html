@@ -2,7 +2,10 @@
 
     <div class="register-layout">
 
-        <img src="assets/images/slide7.jpg" alt="image" class="side-image">
+        <div class="side-image">
+
+         <img src="assets/images/slide7.jpg" alt="image" class="side-image">
+         </div>
 
     <div class="register-form">
 
@@ -20,12 +23,12 @@
             id="id"
             placeholder="User ID"
             [(ngModel)]="user.id"
-            >
+            readonly>
         
         </div>
         <label for="username">Full Name</label>
         
-        <div class="input-icon">
+        <div class="input-icon"> 
            <mat-icon class="icon">person</mat-icon>
        <input 
              type="text" 

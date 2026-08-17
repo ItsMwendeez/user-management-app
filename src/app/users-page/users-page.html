@@ -18,7 +18,7 @@
       <mat-form-field appearance="outline">   <!-- explains the appearance of the input field -->
 
         <mat-label>
-            Search User
+            
         </mat-label>
 
         <mat-icon matPrefix>
@@ -89,8 +89,11 @@
             <!-- username column -->
             <ng-container matColumnDef="username">
                 <th mat-header-cell *matHeaderCellDef>
-                    Username
-                </th>
+                <button class="sort-button" (click)="sortUsers('username')">
+                     Username
+                     <mat-icon>{{ getSortIcon('username') }}</mat-icon>
+                </button>
+             </th>
                 <td mat-cell *matCellDef = "let user">
                     {{user.username}}
                 </td>
@@ -98,10 +101,13 @@
             </ng-container>
 
             <!-- email column  table-->
-             <ng-container matColumnDef="email">
-                <th mat-header-cell *matHeaderCellDef>
-                    Email
-                </th>
+            <ng-container matColumnDef="email">
+                      <th mat-header-cell *matHeaderCellDef>
+                <button class="sort-button" (click)="sortUsers('email')">
+                        Email
+                <mat-icon>{{ getSortIcon('email') }}</mat-icon>
+                </button>
+                 </th>
                 <td mat-cell *matCellDef="let user">
                     {{user.email}}
                 </td>
@@ -109,9 +115,12 @@
 
              <!-- phone column -->
              <ng-container matColumnDef="phone">
-                <th mat-header-cell *matHeaderCellDef>
-                   Phone
-                </th>
+        <th mat-header-cell *matHeaderCellDef>
+             <button class="sort-button" (click)="sortUsers('phone')">
+            Phone
+            <mat-icon>{{ getSortIcon('phone') }}</mat-icon>
+                </button>
+         </th>
                 <td mat-cell *matCellDef="let user">
                     {{user.phone}}
                 </td>
@@ -119,9 +128,12 @@
 
              <!-- role column -->
             <ng-container matColumnDef="role">
-                <th mat-header-cell *matHeaderCellDef>
-                    Role
-                </th>
+        <th mat-header-cell *matHeaderCellDef>
+            <button class="sort-button" (click)="sortUsers('role')">
+            Role
+            <mat-icon>{{ getSortIcon('role') }}</mat-icon>
+            </button>
+        </th>
                 <td mat-cell *matCellDef="let user">
                     {{user.role}}
                 </td>
@@ -156,27 +168,44 @@
              <mat-icon>search_off</mat-icon>
              <p>No users found</p>
             <span>Try searching with a different username, email, or role.</span>
-        </div>
+        </div> 
 
-        <div class="pagination" *ngIf="filteredUsers.length > 0">
-            <button class="page-btn" (click)="previousPage()">
-                ← Previous
-            </button>
+        <<div class="entries-pagination" *ngIf="filteredUsers.length > 0">
 
-      <button
-        *ngFor="let page of pages"
-        class="page-number"
-        [class.active]="currentPage === page"
-        (click)="goToPage(page)"
-        >
-         {{ page }}
+    <div class="entries-section">
+        <label>
+            Show
+            <select [(ngModel)]="pageSize" (change)="currentPage = 1">
+                <option [ngValue]="10">10</option>
+                <option [ngValue]="20">20</option>
+                <option [ngValue]="50">50</option>
+                <option [ngValue]="100">100</option>
+            </select>
+            entries
+        </label>
+    </div>
+
+    <div class="pagination">
+
+        <button class="page-btn" (click)="previousPage()">
+            ← Previous
+        </button>
+
+        <button
+            *ngFor="let page of pages"
+            class="page-number"
+            [class.active]="currentPage === page"
+            (click)="goToPage(page)">
+            {{ page }}
         </button>
 
         <button class="page-btn" (click)="nextPage()">
-                Next →
+            Next →
         </button>
+
+    </div>
+
 </div>
-        </div>
 
 
-    
+      

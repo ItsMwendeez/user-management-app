@@ -1,0 +1,37 @@
+.app-container {
+  height: calc(100vh - 60px);
+
+}
+
+mat-sidenav {
+  width: 250px;
+  border-right: none;
+} 
+ 
+ 
+mat-sidenav-content {
+  background-color: #f5f5f5;
+}
+ 
+ mat-sidenav-content {
+  background-color: #f5f5f5;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+
+  .app-container {
+    height: calc(100vh - 60px);
+  }
+
+  mat-sidenav {
+    width: 240px;
+  }
+
+  mat-sidenav-content {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+}

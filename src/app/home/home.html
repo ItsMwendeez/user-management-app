@@ -1,21 +1,65 @@
-<section class="home"> 
+<section class="home">
 
+    <!-- Slideshow -->
     <div class="slideshow">
         <img [src]="images[currentImage()]" alt="Slideshow Image" class="slide-image">
-    </div>
- 
 
+        <!-- Navigation Dots -->
+        <div class="slide-dots">
+            <span
+                *ngFor="let image of images; let i = index"
+                class="dot"
+                [class.active]="currentImage() === i"
+                (click)="goToSlide(i)">
+            </span>
+        </div>
+    </div>
+
+    <!-- Logo -->
     <div class="logo-area">
         <img src="assets/images/app-logo.svg" alt="App Logo" class="logo-image">
-    
-        <h2 class="company-motto">
-            Together We Grow
-        </h2>
-
     </div>
 
-    <button class="register-btn">
-        Register User
-    </button>
+    <!-- Description -->
+    <p class="home-description">
+        A simple and efficient platform for managing user accounts.
+        Register, update, search, and organize users through a clean
+        and intuitive interface.
+    </p>
+
+    <!-- Main Button -->
+   <button
+    class="register-btn"
+    *ngIf="isLoggedIn"
+    (click)="goToRegisterUser()">
+
+    Register User
+
+</button>
+
+<button
+    class="register-btn"
+    *ngIf="!isLoggedIn"
+    (click)="goToLogin()">
+
+    Log In
+
+</button>
+
+<p
+    *ngIf="!isLoggedIn"
+    class="switch-text">
+
+    Don't have an account?
+
+  <span
+    class="switch-link"
+    (click)="goToCreateAccount()">
+
+    Create Account
+
+</span>
+
+</p>
 
 </section>

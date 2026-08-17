@@ -1,0 +1,140 @@
+<section class="login-page">
+
+  <div class="login-card">
+
+    <!-- Logo -->
+    <img
+      src="assets/images/app-logo.svg"
+      alt="App Logo"
+      class="logo">
+
+    <!-- Title -->
+    <h2>
+      {{ isLoginMode ? 'Welcome Back' : 'Create Account' }}
+    </h2>
+
+    <!-- Subtitle -->
+    <p class="subtitle">
+      {{ isLoginMode
+      ? 'Sign in to continue.'
+      : 'Create your administrator account.' }}
+    </p>
+
+    <!-- Username -->
+    <mat-form-field appearance="outline" class="full-width">
+
+        <mat-label>Username</mat-label>
+
+         <mat-icon matPrefix>person</mat-icon>
+
+        <input
+             matInput
+        [(ngModel)]="loginData.username">
+
+    </mat-form-field>
+
+    <!-- Email -->
+   <mat-form-field
+    appearance="outline"
+    class="full-width"
+    *ngIf="!isLoginMode">
+
+    <mat-label>Email</mat-label>
+
+    <mat-icon matPrefix>email</mat-icon>
+
+    <input
+        matInput
+        type="email"
+        [(ngModel)]="loginData.email">
+
+    </mat-form-field>
+
+    <!-- Password -->
+   <mat-form-field appearance="outline" class="full-width">
+
+  <mat-label>Password</mat-label>
+
+  <mat-icon matPrefix>lock</mat-icon>
+
+  <input
+      matInput
+      [type]="hidePassword ? 'password' : 'text'"
+      [(ngModel)]="loginData.password">
+
+  <button
+      mat-icon-button
+      matSuffix
+      type="button"
+      (click)="hidePassword = !hidePassword">
+
+      <mat-icon>
+
+        {{ hidePassword ? 'visibility_off' : 'visibility' }}
+
+      </mat-icon>
+
+  </button>
+
+</mat-form-field>
+
+    <!-- Confirm Password -->
+  <mat-form-field
+    appearance="outline"
+    class="full-width"
+    *ngIf="!isLoginMode">
+
+    <mat-label>Confirm Password</mat-label>
+
+    <mat-icon matPrefix>lock</mat-icon>
+
+    <input
+        matInput
+        [type]="hideConfirmPassword ? 'password' : 'text'"
+        [(ngModel)]="loginData.confirmPassword">
+
+    <button
+        mat-icon-button
+        matSuffix
+        type="button"
+        (click)="hideConfirmPassword = !hideConfirmPassword">
+
+        <mat-icon>
+            {{ hideConfirmPassword ? 'visibility_off' : 'visibility' }}
+        </mat-icon>
+
+    </button>
+
+    </mat-form-field>
+
+    <!-- Button -->
+<button
+    class="login-btn"
+    (click)="submit()">
+
+    {{ isLoginMode ? 'Log In' : 'Create Account' }}
+
+</button>
+
+    <!-- Bottom Link -->
+    <p class="switch-text">
+
+      {{ isLoginMode
+      ? "Don't have an account?"
+      : "Already have an account?" }}
+
+      <span
+        class="switch-link"
+        (click)="switchMode()">
+
+        {{ isLoginMode
+        ? 'Create Account'
+        : 'Log In' }}
+
+      </span>
+
+    </p>
+
+  </div>
+
+</section>

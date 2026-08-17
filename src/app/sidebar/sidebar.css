@@ -1,0 +1,57 @@
+.sidebar {
+  width: 250px;
+  height: 100%;
+  background: rgb(38, 126, 63);
+  padding: 20px;
+  box-sizing: border-box;
+  
+}
+
+.sidebar h2 {
+  margin-bottom: 20px;
+  color: #000000;
+}
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #f3eded;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  transition: background 0.2s;
+}
+
+.sidebar a:hover {
+  background: #a2b4af;
+  color: #000000;
+}
+
+.sidebar mat-icon {
+  color: #e7eae9;
+}
+
+/* ================= DARK THEME - SIDEBAR ================= */
+
+:host-context(body.dark-theme) .sidebar {
+  background: #022c22;
+}
+
+:host-context(body.dark-theme) .sidebar h2 {
+  color: #ffffff;
+}
+
+:host-context(body.dark-theme) .sidebar a {
+  color: #e5e7eb;
+}
+
+:host-context(body.dark-theme) .sidebar a:hover {
+  background: #064e3b;
+  color: #ffffff;
+}
+
+:host-context(body.dark-theme) .sidebar mat-icon {
+  color: #ffffff;
+}

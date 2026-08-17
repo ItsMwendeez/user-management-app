@@ -1,0 +1,25 @@
+<div class="sidebar" >
+
+  
+
+  <a routerLink="/" (click)="menuSelected.emit()">
+    <mat-icon>home</mat-icon>
+    Home
+  </a>
+
+  <a routerLink="/users" (click)="menuSelected.emit()">
+    <mat-icon>groups</mat-icon>
+    Users
+  </a>
+
+  <a routerLink="/register-user" (click)="menuSelected.emit()">
+    <mat-icon>person_add</mat-icon>
+    Register User
+  </a>
+
+  <a routerLink="/settings"  (click)="menuSelected.emit()">
+    <mat-icon>settings</mat-icon>
+    Settings
+  </a>  
+  
+</div> 

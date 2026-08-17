@@ -1,15 +1,41 @@
 .home{
     text-align: center;
-    background-color: #cdf3e6;
-
+    background-color: #5df533;
+    padding-bottom: 50px;
 }
 
 .slideshow{
-    width: 100%;
-    height: 350px;
-    padding-top: 0px;
-    overflow: hidden;
-    margin-bottom: 0px;
+    width:100%;
+    height:300px;
+    overflow:hidden;
+    position: relative;
+}
+
+.slide-dots{
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+}
+
+.dot{
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    background:#210404;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.dot:hover{
+    background:#a59b9b;
+}
+
+.dot.active{
+    background:#006b3f;
+    transform:scale(1.2);
 }
 .slideshow img{
     width: 100%;
@@ -36,7 +62,7 @@
 }
 
 .logo-area{
-    padding:20px 5px;
+    padding:12px 5px;
     margin-bottom: 0px;
     margin-top: 0px;
 }
@@ -44,13 +70,26 @@
 .logo-image{
     width: 120px
 }
+.logo-image{
+    width:140px;
+    transition:transform .3s ease;
+}
 
-.logo-area h2{
-    font-size: 2rem;
-    color:  #006b3f;
-    margin:0%
+.logo-image:hover{
+    transform:scale(1.05);
+}
 
+.home-description{
+    max-width: 600px;
+    margin: 15px auto;
+    padding: 0 20px;
 
+    font-size: 1.3rem;
+    font-weight: 550;
+    line-height: 1.3;
+
+    color: #120101;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .register-btn{
@@ -58,7 +97,7 @@
     color:aliceblue;
     padding : 12px 30px;
     font-size: 1rem;
-    margin-top: 20px;
+    margin-top: 18px;
     border: none;
     border-radius: 8px;
     cursor: pointer;
@@ -70,4 +109,76 @@
     color:aliceblue;
     box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.2);
      transform: translateY(-2px); /*creates a lift effect when the button is hovered over, making it feel more interactive and responsive to user actions. */
+}
+.switch-text {
+    margin-top: 18px;
+    font-size: 15px;
+    color: #0b0101;
+}
+
+.switch-link {
+    color: #006b3f;
+    text-decoration: underline;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.switch-link:hover {
+    color: #008c53;
+}
+
+/* ================= DARK THEME - HOME PAGE ================= */
+
+:host-context(body.dark-theme) .home {
+  background-color: #0a421f;
+  color: #ffffff;
+}
+
+
+/* Home description */
+
+:host-context(body.dark-theme) .home-description {
+  color: #e5e7eb;
+}
+
+
+/* Register button */
+
+:host-context(body.dark-theme) .register-btn {
+  background-color: #059669;
+  color: #ffffff;
+}
+
+:host-context(body.dark-theme) .register-btn:hover {
+  background-color: #10b981;
+  color: #ffffff;
+}
+
+
+/* Switch text */
+
+:host-context(body.dark-theme) .switch-text {
+  color: #d1d5db;
+}
+
+
+/* Switch link */
+
+:host-context(body.dark-theme) .switch-link {
+  color: #34d399;
+}
+
+:host-context(body.dark-theme) .switch-link:hover {
+  color: #6ee7b7;
+}
+
+
+/* Slideshow dots */
+
+:host-context(body.dark-theme) .dot {
+  background: #d1d5db;
+}
+
+:host-context(body.dark-theme) .dot.active {
+  background: #10b981;
 }

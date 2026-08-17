@@ -123,3 +123,94 @@
     border-color: #2e7d32;
     box-shadow: 0 0 5px rgba(46, 125, 50, 0.3);
 }
+/*DARK THEME - REGISTER USER */
+
+/* Page background */
+:host-context(body.dark-theme) .register-page {
+  background-color: #055131;
+}
+
+
+/* Form area */
+:host-context(body.dark-theme) .register-form {
+  background-color: #006b3f;
+  color: #ffffff;
+}
+
+
+/* Form heading */
+:host-context(body.dark-theme) .register-card h1 {
+  color: #ffffff;
+}
+
+
+/* Subtitle */
+:host-context(body.dark-theme) .subtitle {
+  color: #d1fae5;
+}
+
+
+/* Labels */
+:host-context(body.dark-theme) .form-group label {
+  color: #ffffff;
+}
+
+
+/* INPUTS */
+
+:host-context(body.dark-theme) .input-icon {
+  background: #022c22;
+  border-color: #6b8f83;
+  color: #ffffff;
+}
+
+
+/* Input text */
+:host-context(body.dark-theme) .form-group input {
+  background: transparent;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+
+/* Placeholder */
+:host-context(body.dark-theme) .form-group input::placeholder {
+  color: #d1fae5 !important;
+  opacity: 1;
+}
+
+
+/* Input icons */
+:host-context(body.dark-theme) .input-icon mat-icon {
+  color: #ffffff !important;
+}
+
+
+/* Input focus */
+:host-context(body.dark-theme) .input-icon:focus-within {
+  border-color: #34d399;
+  box-shadow: 0 0 5px rgba(52, 211, 153, 0.4);
+}
+
+
+/*  SELECT  */
+
+:host-context(body.dark-theme) .form-group select {
+  background: #022c22;
+  color: #ffffff;
+  border: 1px solid #6b8f83;
+}
+
+
+/* REGISTER BUTTON */
+
+:host-context(body.dark-theme) .register-button {
+  background-color: #10b981;
+  color: #ffffff;
+}
+
+
+:host-context(body.dark-theme) .register-button:hover {
+  background-color: #34d399;
+  color: #022c22;
+}

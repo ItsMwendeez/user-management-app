@@ -1,0 +1,468 @@
+
+<!-- Main settings page -->
+<section class="settings-page">
+
+  <!-- Main settings container -->
+  <div class="settings-container">
+
+
+    <!-- Settings navigation sidebar -->
+    <aside class="settings-sidebar">
+
+      <!-- Sidebar title -->
+      <h2>Settings</h2>
+
+
+      <!-- Profile menu option -->
+      <button
+        class="settings-option"
+        [class.active]="activeSection === 'profile'"
+        (click)="selectSection('profile')">
+
+        <mat-icon>person</mat-icon>
+
+        <span>Profile</span>
+
+      </button>
+
+
+      <!-- Appearance menu option -->
+      <button
+        class="settings-option"
+        [class.active]="activeSection === 'appearance'"
+        (click)="selectSection('appearance')">
+
+        <mat-icon>palette</mat-icon>
+
+        <span>Appearance</span>
+
+      </button>
+
+
+      <!-- Change password menu option -->
+      <button
+        class="settings-option"
+        [class.active]="activeSection === 'password'"
+        (click)="selectSection('password')">
+
+        <mat-icon>lock</mat-icon>
+
+        <span>Change Password</span>
+
+      </button>
+
+
+      <!-- Logout menu option -->
+   <button
+  class="settings-option logout-option"
+  [class.active]="activeSection === 'logout'"
+  (click)="selectSection('logout')">
+
+  <mat-icon>logout</mat-icon>
+
+  <span>Logout</span>
+
+</button>
+
+    </aside>
+
+
+    <!-- Main settings content -->
+    <main class="settings-content">
+
+
+      <!-- ================= PROFILE ================= -->
+
+      <div *ngIf="activeSection === 'profile'">
+
+        <!-- Profile heading -->
+        <h2>Profile</h2>
+
+        <p class="subtitle">
+          Manage your administrator profile information.
+        </p>
+
+
+        <!-- Profile information -->
+        <div class="profile-section">
+
+          <!-- Administrator avatar -->
+          <img
+            [src]="currentAdmin?.avatar"
+            alt="Profile avatar"
+            class="profile-avatar">
+
+
+          <!-- Administrator details -->
+          <div class="profile-details">
+
+            <h3>
+              {{ currentAdmin?.username }}
+            </h3>
+
+            <p>
+              {{ currentAdmin?.email }}
+            </p>
+
+          </div>
+
+        </div>
+         <!-- Change avatar section -->
+    <div class="avatar-selection">
+
+      <h3>Change Avatar</h3>
+
+      <p>
+        Choose a profile picture.
+      </p>
+
+
+      <!-- Available avatars -->
+      <div class="avatar-options">
+
+        <img
+          *ngFor="let avatar of avatars"
+          [src]="avatar"
+          alt="Avatar option"
+          class="avatar-option"
+          [class.selected]="currentAdmin?.avatar === avatar"
+          (click)="changeAvatar(avatar)">
+
+      </div>
+
+    </div>
+
+
+
+        <!-- Divider -->
+        <hr>
+
+
+        <!-- Account information -->
+        <div class="account-details">
+
+          <h3>Profile Information</h3>
+
+          <p>
+            <strong>Username:</strong>
+            {{ currentAdmin?.username }}
+          </p>
+
+          <p>
+            <strong>Email:</strong>
+            {{ currentAdmin?.email }}
+          </p>
+          <p>
+                <strong>Administrator ID:</strong>
+                {{ currentAdmin?.id }}
+            </p>
+
+        </div>
+        <!-- Edit profile button -->
+        <button
+            class="edit-profile-btn"
+            (click)="editProfile()">
+
+            <mat-icon>edit</mat-icon>
+
+                Edit Profile
+
+            </button>
+            <!-- Edit profile form -->
+<div *ngIf="isEditingProfile && currentAdmin" class="edit-profile-form">
+
+  <h3>Edit Profile</h3>
+
+  <p>
+    Update your profile information.
+  </p>
+
+
+  <!-- Username -->
+  <mat-form-field
+    appearance="outline"
+    class="profile-input">
+
+    <mat-label>Username</mat-label>
+
+    <input
+      matInput
+      [(ngModel)]="currentAdmin!.username">
+
+  </mat-form-field>
+
+
+  <!-- Email -->
+  <mat-form-field
+    appearance="outline"
+    class="profile-input">
+
+    <mat-label>Email</mat-label>
+
+    <input
+      matInput
+      type="email"
+      [(ngModel)]="currentAdmin!.email">
+
+  </mat-form-field>
+
+
+  <!-- Form buttons -->
+ <div class="profile-form-actions">
+
+  <button
+    type="button"
+    class="cancel-btn"
+    (click)="cancelEdit()">
+
+    Cancel
+
+  </button>
+
+
+  <button
+    type="button"
+    class="save-profile-btn"
+    (click)="saveProfile()">
+
+    
+
+    Save
+
+  </button>
+
+</div>
+
+</div>
+      </div>
+
+
+      <!-- ================= APPEARANCE ================= -->
+
+      <div *ngIf="activeSection === 'appearance'">
+
+       
+
+
+        <!-- Appearance settings -->
+  <div class="appearance-settings">
+
+  <h3>Theme</h3>
+
+  <p class="appearance-description">
+    Choose how you want the application to look.
+  </p>
+
+
+  <!-- Light theme option -->
+  <button
+    class="theme-option"
+    [class.selected]="!themeService.getTheme()"
+    (click)="themeService.getTheme() && toggleTheme()">
+
+    <div class="theme-option-info">
+
+      <mat-icon>light_mode</mat-icon>
+
+      <div>
+        <strong>Light Mode</strong>
+
+        <span>
+          Use the standard light appearance.
+        </span>
+      </div>
+
+    </div>
+
+    <!-- Radio indicator -->
+    <span class="theme-radio">
+      <span class="theme-radio-dot"></span>
+    </span>
+
+  </button>
+
+
+  <!-- Dark theme option -->
+  <button
+    class="theme-option"
+    [class.selected]="themeService.getTheme()"
+    (click)="!themeService.getTheme() && toggleTheme()">
+
+    <div class="theme-option-info">
+
+      <mat-icon>dark_mode</mat-icon>
+
+      <div>
+        <strong>Dark Mode</strong>
+
+        <span>
+          Use a darker appearance.
+        </span>
+      </div>
+
+    </div>
+
+    <!-- Radio indicator -->
+    <span class="theme-radio">
+      <span class="theme-radio-dot"></span>
+    </span>
+
+  </button>
+
+</div>
+      </div>
+
+
+      <!-- ================= CHANGE PASSWORD ================= -->
+
+<div *ngIf="activeSection === 'password'">
+
+  <h2>Change Password</h2>
+
+  <p class="subtitle">
+    Update your administrator password.
+  </p>
+
+  <div class="change-password-form">
+
+    <!-- Current Password -->
+    <mat-form-field appearance="outline">
+      <mat-label>Current Password</mat-label>
+
+      <input
+        matInput
+        [type]="showCurrentPassword ? 'text' : 'password'"
+        [(ngModel)]="currentPassword">
+
+      <button
+        mat-icon-button
+        matSuffix
+        type="button"
+        (click)="showCurrentPassword = !showCurrentPassword">
+
+        <mat-icon>
+          {{ showCurrentPassword ? 'visibility_off' : 'visibility' }}
+        </mat-icon>
+
+      </button>
+
+    </mat-form-field>
+
+
+    <!-- New Password -->
+    <mat-form-field appearance="outline">
+      <mat-label>New Password</mat-label>
+
+      <input
+        matInput
+        [type]="showNewPassword ? 'text' : 'password'"
+        [(ngModel)]="newPassword">
+
+      <button
+        mat-icon-button
+        matSuffix
+        type="button"
+        (click)="showNewPassword = !showNewPassword">
+
+        <mat-icon>
+          {{ showNewPassword ? 'visibility_off' : 'visibility' }}
+        </mat-icon>
+
+      </button>
+
+    </mat-form-field>
+
+
+    <!-- Confirm New Password -->
+    <mat-form-field appearance="outline">
+      <mat-label>Confirm New Password</mat-label>
+
+      <input
+        matInput
+        [type]="showConfirmPassword ? 'text' : 'password'"
+        [(ngModel)]="confirmPassword">
+
+      <button
+        mat-icon-button
+        matSuffix
+        type="button"
+        (click)="showConfirmPassword = !showConfirmPassword">
+
+        <mat-icon>
+          {{ showConfirmPassword ? 'visibility_off' : 'visibility' }}
+        </mat-icon>
+
+      </button>
+
+    </mat-form-field>
+
+
+    <!-- Change Password Button -->
+    <button
+      type="button"
+      class="save-password-btn"
+      (click)="changePassword()">
+
+      Change Password
+
+    </button>
+
+  </div>
+
+</div>
+
+<!-- Logout -->
+
+<div *ngIf="activeSection === 'logout'" class="logout-section">
+
+  <h2>Logout</h2>
+
+  <p class="subtitle">
+    Sign out of your administrator account.
+  </p>
+
+  <div class="logout-card">
+
+    <mat-icon>logout</mat-icon>
+
+    <h3>Are you sure you want to logout?</h3>
+
+    <p>
+      You will need to log in again to access the administrator dashboard.
+    </p>
+
+    <div class="logout-actions">
+
+      <button
+        type="button"
+        class="cancel-logout-btn"
+        (click)="selectSection('profile')">
+
+        Cancel
+
+      </button>
+
+      <button
+        type="button"
+        class="confirm-logout-btn"
+        (click)="logout()">
+
+        <mat-icon>logout</mat-icon>
+
+        Logout
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+    </main>
+
+  </div>
+
+</section>
+
+
